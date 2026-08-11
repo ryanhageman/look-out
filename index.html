@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Duck Is Listening</title>
+<style>
+  :root {
+    --pool:      #0d4f8b;
+    --pool-deep: #08325a;
+    --duck:      #ffd23f;
+    --duck-dark: #e0a800;
+    --beak:      #ff8c1a;
+    --foam:      #7fc4ff;
+    --ink:       #06253f;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--pool-deep);
+    color: var(--foam);
+    font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+  }
+
+  body {
+    background: linear-gradient(180deg, var(--pool) 0%, var(--pool-deep) 100%);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 3rem 1.25rem 4rem;
+  }
+
+  .eyebrow {
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    font-size: 0.7rem;
+    color: var(--foam);
+    opacity: 0.7;
+    margin: 0 0 2.5rem;
+  }
+
+  /* ---- the duck ---- */
+
+  .pond {
+    width: 100%;
+    max-width: 44rem;
+    text-align: center;
+  }
+
+  pre.duck {
+    color: var(--duck);
+    font-size: clamp(0.9rem, 4.4vw, 2.1rem);
+    line-height: 1.15;
+    margin: 0;
+    display: inline-block;
+    text-align: left;
+    text-shadow: 0 0 24px rgba(255, 210, 63, 0.28);
+    animation: bob 4.5s ease-in-out infinite;
+  }
+
+  pre.water {
+    color: var(--foam);
+    opacity: 0.55;
+    font-size: clamp(0.9rem, 4.4vw, 2.1rem);
+    line-height: 1.15;
+    margin: 0.2em 0 0;
+    animation: drift 7s ease-in-out infinite;
+  }
+
+  @keyframes bob {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(-0.22em); }
+  }
+
+  @keyframes drift {
+    0%, 100% { transform: translateX(-0.35em); }
+    50%      { transform: translateX(0.35em); }
+  }
+
+  /* ---- talking to it ---- */
+
+  main {
+    width: 100%;
+    max-width: 34rem;
+    margin-top: 3.5rem;
+  }
+
+  h1 {
+    font-size: 1.1rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    color: #fff;
+    margin: 0 0 0.5rem;
+  }
+
+  p.lede {
+    margin: 0 0 1.5rem;
+    line-height: 1.6;
+    font-size: 0.9rem;
+    opacity: 0.85;
+  }
+
+  label {
+    display: block;
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    opacity: 0.7;
+    margin-bottom: 0.6rem;
+  }
+
+  textarea {
+    width: 100%;
+    min-height: 8rem;
+    resize: vertical;
+    background: rgba(6, 37, 63, 0.55);
+    border: 1px solid rgba(127, 196, 255, 0.35);
+    border-radius: 2px;
+    color: #fff;
+    font: inherit;
+    font-size: 0.9rem;
+    line-height: 1.6;
+    padding: 0.9rem 1rem;
+  }
+
+  textarea::placeholder { color: rgba(127, 196, 255, 0.5); }
+
+  textarea:focus-visible,
+  button:focus-visible {
+    outline: 2px solid var(--duck);
+    outline-offset: 2px;
+  }
+
+  .row {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-top: 1rem;
+    flex-wrap: wrap;
+  }
+
+  button {
+    background: var(--duck);
+    color: var(--ink);
+    border: none;
+    border-radius: 2px;
+    font: inherit;
+    font-weight: 700;
+    font-size: 0.85rem;
+    letter-spacing: 0.02em;
+    padding: 0.7rem 1.4rem;
+    cursor: pointer;
+  }
+
+  button:hover { background: var(--duck-dark); }
+
+  .reply {
+    font-size: 0.85rem;
+    color: var(--duck);
+    min-height: 1.4em;
+  }
+
+  footer {
+    margin-top: 3.5rem;
+    font-size: 0.7rem;
+    opacity: 0.5;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    pre.duck, pre.water { animation: none; }
+  }
+</style>
+</head>
+<body>
+
+  <p class="eyebrow">Rubber duck debugging &middot; est. whenever you got stuck</p>
+
+  <div class="pond">
+<pre class="duck" aria-hidden="true">        __
+      &lt;(<span style="color:var(--ink)">o</span> )___
+       ( .<span style="color:var(--beak)">_</span>&gt; /
+        `---'</pre>
+<pre class="water" aria-hidden="true">~^~^~^~^~^~^~^~^~^~^~</pre>
+    <p class="sr-only" style="position:absolute;left:-9999px">ASCII art of a rubber duck floating on water.</p>
+  </div>
+
+  <main>
+    <h1>Explain it to the duck.</h1>
+    <p class="lede">The duck has no opinions, no framework preferences, and no stake in your architecture. It only requires that you say the whole thing out loud, in order, without skipping the part you assumed was fine.</p>
+
+    <label for="problem">Your problem, from the top</label>
+    <textarea id="problem" placeholder="So the request comes in, and it should hit the handler, and then&hellip;"></textarea>
+
+    <div class="row">
+      <button id="tell">Tell the duck</button>
+      <span class="reply" id="reply" role="status"></span>
+    </div>
+  </main>
+
+  <footer>Quack</footer>
+
+<script>
+  var replies = [
+    "The duck says nothing. Keep going.",
+    "The duck blinks. That was the part you skipped.",
+    "The duck floats. You already know.",
+    "The duck waits. Say the next sentence.",
+    "The duck has heard worse."
+  ];
+
+  var i = 0;
+  document.getElementById('tell').addEventListener('click', function () {
+    var text = document.getElementById('problem').value.trim();
+    var reply = document.getElementById('reply');
+    if (!text) {
+      reply.textContent = "The duck can't help with an empty box.";
+      return;
+    }
+    reply.textContent = replies[i % replies.length];
+    i++;
+  });
+</script>
+
+</body>
+</html>
